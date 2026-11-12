@@ -1,0 +1,47 @@
+/**
+ * Creature Generator
+ * Nicholas Roy
+ * 
+ */
+
+"use strict";
+
+const CANVAS = {
+    x: 1920,
+    y: 1080
+}
+
+
+
+async function setup() {
+    angleMode(DEGREES);
+    createCanvas(CANVAS.x, CANVAS.y);
+
+    
+    
+}
+
+
+function draw() {
+    background(240);
+
+    drawAll();
+}
+
+
+//GRAPHICS
+function drawAll() {
+    drawText()
+}
+
+function drawText() {
+    push();
+    textSize(30);
+    fill("black");
+    let start = 50;
+    text("Capture rats by placing them in the bubble", 50, 50);
+
+    pop();
+}
+
+
