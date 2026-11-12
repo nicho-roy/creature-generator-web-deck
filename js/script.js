@@ -1,6 +1,6 @@
 /**
  * Creature Generator
- * Nicholas Roy
+ * Nicholas Roy, Alejandro Bernabe (spelling?)
  * 
  */
 
