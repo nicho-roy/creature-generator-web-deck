@@ -9,12 +9,33 @@ let slots = [];
 let slotCount = 6;
 
 // Image arrays
+let dietImages = [];
+let lifestyleImages = [];
+let physicalTraitImages = [];
 let habitatImages = [];
 let skinTypeImages = [];
 let skinPatternImages = [];
 
 // Names displayed on the cards.
 // The order must match the numbered image files.
+
+// Diet: diet1.png, diet2.png, etc.
+let dietNames = [
+  "Diet name 1",
+  "Diet name 2",
+];
+
+// Lifestyle: lifestyle1.png, lifestyle2.png, etc.
+let lifestyleNames = [
+  "Lifestyle name 1",
+  "Lifestyle name 2"
+];
+
+// Physical trait: physical-trait1.png, physical-trait2.png, etc.
+let physicalTraitNames = [
+  "Physical trait name 1",
+  "Physical trait name 2",
+];
 
 // Habitat: habitat1.png, habitat2.png, etc.
 let habitatNames = [
@@ -67,6 +88,41 @@ let spinDuration = 60;
  * Each image is stored together with its display name.
  */
 async function preload() {
+  // Load diet images
+  for (let i = 1; i <= dietNames.length; i++) {
+    let loadedImage = await loadImage(
+      "../assets/images/diet/diet" + i + ".png"
+    );
+
+    dietImages.push({
+      image: loadedImage,
+      name: dietNames[i - 1]
+    });
+  }
+
+  // Load lifestyle images
+  for (let i = 1; i <= lifestyleNames.length; i++) {
+    let loadedImage = await loadImage(
+      "../assets/images/lifestyle/lifestyle" + i + ".png"
+    );
+
+    lifestyleImages.push({
+      image: loadedImage,
+      name: lifestyleNames[i - 1]
+    });
+  }
+
+  // Load physical trait images
+  for (let i = 1; i <= physicalTraitNames.length; i++) {
+    let loadedImage = await loadImage(
+      "../assets/images/physical-trait/physical-trait" + i + ".png"
+    );
+
+    physicalTraitImages.push({
+      image: loadedImage,
+      name: physicalTraitNames[i - 1]
+    });
+  }
 
   // Load habitat images
   for (let i = 1; i <= habitatNames.length; i++) {
@@ -83,7 +139,7 @@ async function preload() {
   // Load skin type images
   for (let i = 1; i <= skinTypeNames.length; i++) {
     let loadedImage = await loadImage(
-      "../assets/images/skin-texture/skin-texture" + i + ".png"
+      "../assets/images/skin-type/skin-type" + i + ".png"
     );
 
     skinTypeImages.push({
@@ -114,13 +170,12 @@ async function setup() {
   createCanvas(1400, 700);
 
   // Assign an image category to each slot.
-  // Two slots for each category.
   let slotCategories = [
-    habitatImages,
+    dietImages,
+    lifestyleImages,
+    physicalTraitImages,
     habitatImages,
     skinTypeImages,
-    skinTypeImages,
-    skinPatternImages,
     skinPatternImages
   ];
 
