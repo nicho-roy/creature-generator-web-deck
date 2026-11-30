@@ -3,9 +3,42 @@
  * Name: Nicholas Roy, Alejandro Bernabe
  *
  */
+"use strict";
 
 let slots = [];
 let slotCount = 6;
+
+// Image arrays
+let habitatImages = [];
+let skinTypeImages = [];
+let skinPatternImages = [];
+
+// Names displayed on the cards.
+// The order must match the numbered image files.
+
+// Habitat: habitat1.png, habitat2.png, etc.
+let habitatNames = [
+  "Habitat name 1",
+  "Habitat name 2",
+  "Habitat name 3",
+  "Habitat name 4",
+  "Habitat name 5",
+  "Habitat name 6",
+  "Habitat name 7",
+  "Habitat name 8"
+];
+
+// Skin texture: skin-texture1.png, skin-texture2.png
+let skinTypeNames = [
+  "Skin type name 1",
+  "Skin type name 2"
+];
+
+// Skin pattern: skin-pattern1.png, skin-pattern2.png
+let skinPatternNames = [
+  "Skin pattern name 1",
+  "Skin pattern name 2"
+];
 
 let machineX = 150;
 let machineY = 150;
@@ -30,16 +63,72 @@ let spinTimer = 0;
 let spinDuration = 60;
 
 /**
+ * Preloads the creature images.
+ * Each image is stored together with its display name.
+ */
+async function preload() {
+
+  // Load habitat images
+  for (let i = 1; i <= habitatNames.length; i++) {
+    let loadedImage = await loadImage(
+      "../assets/images/habitat/habitat" + i + ".png"
+    );
+
+    habitatImages.push({
+      image: loadedImage,
+      name: habitatNames[i - 1]
+    });
+  }
+
+  // Load skin type images
+  for (let i = 1; i <= skinTypeNames.length; i++) {
+    let loadedImage = await loadImage(
+      "../assets/images/skin-texture/skin-texture" + i + ".png"
+    );
+
+    skinTypeImages.push({
+      image: loadedImage,
+      name: skinTypeNames[i - 1]
+    });
+  }
+
+  // Load skin pattern images
+  for (let i = 1; i <= skinPatternNames.length; i++) {
+    let loadedImage = await loadImage(
+      "../assets/images/skin-pattern/skin-pattern" + i + ".png"
+    );
+
+    skinPatternImages.push({
+      image: loadedImage,
+      name: skinPatternNames[i - 1]
+    });
+  }
+}
+
+/**
  * Setup
  */
-function setup() {
+async function setup() {
+  await preload();
+
   createCanvas(1400, 700);
+
+  // Assign an image category to each slot.
+  // Two slots for each category.
+  let slotCategories = [
+    habitatImages,
+    habitatImages,
+    skinTypeImages,
+    skinTypeImages,
+    skinPatternImages,
+    skinPatternImages
+  ];
 
   // Create the six slots
   for (let i = 0; i < slotCount; i++) {
     slots.push({
-      value: i + 1,
-      spinning: false
+      cards: slotCategories[i],
+      card: random(slotCategories[i])
     });
   }
 }
@@ -60,18 +149,18 @@ function draw() {
   if (spinning) {
     spinTimer--;
 
-    // Change the displayed result while spinning
+    // Change the displayed card while spinning
     for (let i = 0; i < slots.length; i++) {
-      slots[i].value = floor(random(1, 7));
+      slots[i].card = random(slots[i].cards);
     }
 
     // Stop spinning
     if (spinTimer <= 0) {
       spinning = false;
 
-      // Choose the final random result
+      // Choose the final random card
       for (let i = 0; i < slots.length; i++) {
-        slots[i].value = floor(random(1, 7));
+        slots[i].card = random(slots[i].cards);
       }
     }
   }
@@ -108,7 +197,7 @@ function drawMachine() {
 }
 
 /**
- * Draws the six slots.
+ * Draws the six slots and their selected cards.
  */
 function drawSlots() {
   for (let i = 0; i < slots.length; i++) {
@@ -129,26 +218,53 @@ function drawSlots() {
       10
     );
 
-    // Placeholder result
+    // Slot number
     fill(20);
     noStroke();
 
     textAlign(CENTER, CENTER);
-    textSize(60);
-
-    text(
-      slots[i].value,
-      x + slotWidth / 2,
-      y + slotHeight / 2
-    );
-
-    // Slot number
     textSize(18);
 
     text(
       "SLOT " + (i + 1),
       x + slotWidth / 2,
       y + 20
+    );
+
+    // Draw the selected card image
+    let selectedCard = slots[i].card;
+    let cardImage = selectedCard.image;
+
+    // Calculate image dimensions to fit inside the slot
+    let imageScale = min(
+      (slotWidth - 20) / cardImage.width,
+      105 / cardImage.height
+    );
+
+    let imageWidth = cardImage.width * imageScale;
+    let imageHeight = cardImage.height * imageScale;
+
+    image(
+      cardImage,
+      x + (slotWidth - imageWidth) / 2,
+      y + 35 + (105 - imageHeight) / 2,
+      imageWidth,
+      imageHeight
+    );
+
+    // Display the card name
+    fill(20);
+    noStroke();
+
+    textAlign(CENTER, CENTER);
+    textSize(14);
+
+    text(
+      selectedCard.name,
+      x + 8,
+      y + 145,
+      slotWidth - 16,
+      30
     );
   }
 }
@@ -205,7 +321,6 @@ function drawLever() {
     420
   );
 }
-
 
 /**
  * Moves the lever back to its original position.
