@@ -43,19 +43,25 @@ let habitatNames = [
   "Habitat name 2",
   "Habitat name 3",
   "Habitat name 4",
-  "Habitat name 5"
+  "Habitat name 5",
+  "Habitat name 6"
 ];
 
 // Skin texture: skin-texture1.png, skin-texture2.png
 let skinTypeNames = [
   "Skin type name 1",
-  "Skin type name 2"
+  "Skin type name 2",
+  "Skin type name 3",
+  "Skin type name 4"
 ];
 
 // Skin pattern: skin-pattern1.png, skin-pattern2.png
 let skinPatternNames = [
   "Skin pattern name 1",
-  "Skin pattern name 2"
+  "Skin pattern name 2",
+  "Skin pattern name 3",
+  "Skin pattern name 4",
+  "Skin pattern name 5"
 ];
 
 let machineX = 100;
@@ -102,8 +108,7 @@ async function preload() {
     );
 
     dietImages.push({
-      image: loadedImage,
-      name: dietNames[i - 1]
+      image: loadedImage
     });
   }
 
@@ -114,8 +119,7 @@ async function preload() {
     );
 
     lifestyleImages.push({
-      image: loadedImage,
-      name: lifestyleNames[i - 1]
+      image: loadedImage
     });
   }
 
@@ -126,8 +130,7 @@ async function preload() {
     );
 
     physicalTraitImages.push({
-      image: loadedImage,
-      name: physicalTraitNames[i - 1]
+      image: loadedImage
     });
   }
 
@@ -138,8 +141,7 @@ async function preload() {
     );
 
     habitatImages.push({
-      image: loadedImage,
-      name: habitatNames[i - 1]
+      image: loadedImage
     });
   }
 
@@ -150,8 +152,7 @@ async function preload() {
     );
 
     skinTypeImages.push({
-      image: loadedImage,
-      name: skinTypeNames[i - 1]
+      image: loadedImage
     });
   }
 
@@ -162,8 +163,7 @@ async function preload() {
     );
 
     skinPatternImages.push({
-      image: loadedImage,
-      name: skinPatternNames[i - 1]
+      image: loadedImage
     });
   }
 }
@@ -497,6 +497,9 @@ function drawSpeakerGrille(x, y) {
 /**
  * Draws the six slots and their selected cards.
  */
+/**
+ * Draws the six slots and their selected cards.
+ */
 function drawSlots() {
 
   for (let i = 0; i < slots.length; i++) {
@@ -505,7 +508,7 @@ function drawSlots() {
     let y = machineY + 35;
 
     // Outer slot frame
-    fill("#671C70");
+    fill("#FFF0E0");
     stroke("#F5C85B");
     strokeWeight(4);
 
@@ -517,76 +520,23 @@ function drawSlots() {
       12
     );
 
-    // Inner card window
-    fill("#FFF0E0");
-    stroke("#E85A9C");
-    strokeWeight(3);
-
-    rect(
-      x + 8,
-      y + 8,
-      slotWidth - 16,
-      slotHeight - 16,
-      8
-    );
-
-    // Slot number
-    fill("#6B235F");
-    noStroke();
-
-    textAlign(CENTER, CENTER);
-    textSize(16);
-    textStyle(BOLD);
-
-    text(
-      "SLOT " + (i + 1),
-      x + slotWidth / 2,
-      y + 22
-    );
-
-    textStyle(NORMAL);
-
     // Selected card
     let selectedCard = slots[i].card;
     let cardImage = selectedCard.image;
 
-    // Display cards at 100 x 140 while preserving proportions
-    let cardWidth = 100;
-    let cardHeight = 140;
-
-    let imageScale = min(
-      cardWidth / cardImage.width,
-      cardHeight / cardImage.height
-    );
-
-    let imageWidth = cardImage.width * imageScale;
-    let imageHeight = cardImage.height * imageScale;
+    // Make the image fill the entire inner slot area
+    let imageX = x + 8;
+    let imageY = y + 8;
+    let imageWidth = slotWidth - 16;
+    let imageHeight = slotHeight - 16;
 
     image(
       cardImage,
-      x + (slotWidth - imageWidth) / 2,
-      y + 40 + (140 - imageHeight) / 2,
+      imageX,
+      imageY,
       imageWidth,
       imageHeight
     );
-
-    // Card name
-    fill("#421B49");
-    noStroke();
-
-    textAlign(CENTER, CENTER);
-    textSize(14);
-    textStyle(BOLD);
-
-    text(
-      selectedCard.name,
-      x + 10,
-      y + 190,
-      slotWidth - 20,
-      25
-    );
-
-    textStyle(NORMAL);
   }
 }
 
