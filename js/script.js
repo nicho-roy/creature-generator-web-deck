@@ -43,10 +43,7 @@ let habitatNames = [
   "Habitat name 2",
   "Habitat name 3",
   "Habitat name 4",
-  "Habitat name 5",
-  "Habitat name 6",
-  "Habitat name 7",
-  "Habitat name 8"
+  "Habitat name 5"
 ];
 
 // Skin texture: skin-texture1.png, skin-texture2.png
