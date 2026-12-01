@@ -83,6 +83,16 @@ let spinning = false;
 let spinTimer = 0;
 let spinDuration = 60;
 
+// Coin interaction
+let coinX = 1375;
+let coinY = 555;
+
+let coinStartX = 1375;
+let coinStartY = 555;
+
+let coinDragging = false;
+let coinInserted = false;
+
 /**
  * Preloads the creature images.
  * Each image is stored together with its display name.
@@ -167,7 +177,7 @@ async function preload() {
 async function setup() {
   await preload();
 
-  createCanvas(1400, 700);
+  createCanvas(windowWidth, windowHeight);
   noSmooth();
 
   // Assign an image category to each slot.
@@ -201,6 +211,8 @@ function draw() {
   drawMachine();
   drawSlots();
   drawLever();
+  drawCoinDispenser();
+  drawCoin();
 
   pop();
 
@@ -722,13 +734,34 @@ function updateLever() {
   }
 }
 
+
 /**
- * Detects when the user grabs the lever.
+ * Detects when the user grabs the coin or lever.
  */
 function mousePressed() {
 
+  let adjustedMouseX = mouseX - 50;
+
+  // Detects when the user grabs the coin
+  let distanceFromCoin = dist(
+    adjustedMouseX,
+    mouseY,
+    coinX,
+    coinY
+  );
+
+  if (
+    !coinInserted &&
+    !spinning &&
+    distanceFromCoin < 20
+  ) {
+    coinDragging = true;
+    return;
+  }
+
+  // Detects when the user grabs the lever
   let distanceFromLever = dist(
-    mouseX - 50,
+    adjustedMouseX,
     mouseY,
     leverX,
     leverY
@@ -736,6 +769,7 @@ function mousePressed() {
 
   if (
     distanceFromLever < 40 &&
+    coinInserted &&
     !spinning &&
     !leverReturning
   ) {
@@ -744,11 +778,19 @@ function mousePressed() {
 }
 
 /**
- * Moves the lever while dragging.
+ * Moves the coin or lever while dragging.
  */
 function mouseDragged() {
 
-  if (leverDragging) {
+  // Moves the coin
+  if (coinDragging) {
+
+    coinX = mouseX - 50;
+    coinY = mouseY;
+  }
+
+  // Moves the lever
+  else if (leverDragging) {
 
     leverY = constrain(
       mouseY,
@@ -759,10 +801,32 @@ function mouseDragged() {
 }
 
 /**
- * Releases the lever and starts the machine.
+ * Releases the coin or lever.
  */
 function mouseReleased() {
 
+  // Checks where the coin was dropped
+  if (coinDragging) {
+
+    coinDragging = false;
+
+    let distanceFromSlot = dist(
+      coinX,
+      coinY,
+      1227,
+      517
+    );
+
+    if (distanceFromSlot < 30) {
+      coinInserted = true;
+    } else {
+      // Returns the coin to the dispenser
+      coinX = coinStartX;
+      coinY = coinStartY;
+    }
+  }
+
+  // Releases the lever and starts the machine
   if (leverDragging) {
 
     leverDragging = false;
@@ -777,7 +841,122 @@ function mouseReleased() {
  */
 function startMachine() {
 
-  spinning = true;
+  if (coinInserted) {
+    spinning = true;
+    spinTimer = spinDuration;
 
-  spinTimer = spinDuration;
+    // Uses the inserted coin
+    coinInserted = false;
+
+    // Makes a new coin available in the dispenser
+    coinX = coinStartX;
+    coinY = coinStartY;
+  }
+}
+
+
+/**
+ * Resizes the canvas when the browser window changes size.
+ */
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+}
+
+/**
+ * Draws the coin dispenser on the side of the machine.
+ */
+function drawCoinDispenser() {
+
+  // Dispenser outer body
+  fill("#35264F");
+  stroke("#D9A441");
+  strokeWeight(4);
+  rect(1325, 445, 110, 160, 10);
+
+  // Dispenser inner panel
+  fill("#594078");
+  stroke("#B98BCE");
+  strokeWeight(2);
+  rect(1335, 455, 90, 140, 7);
+
+  // Dispenser title
+  fill("#FFE18A");
+  noStroke();
+  textAlign(CENTER, CENTER);
+  textSize(13);
+  textStyle(BOLD);
+  text("COINS", 1380, 475);
+
+  // Coin storage window
+  fill("#292035");
+  stroke("#D9A441");
+  strokeWeight(2);
+  rect(1350, 490, 60, 35, 5);
+
+  // Decorative coins inside the storage window
+  fill("#D99B28");
+  stroke("#FFE18A");
+  strokeWeight(2);
+
+  for (let i = 0; i < 3; i++) {
+    circle(1365 + i * 13, 507, 20);
+  }
+
+  // Coin dispensing opening
+  fill("#20182B");
+  stroke("#D9A441");
+  strokeWeight(2);
+  rect(1345, 535, 70, 45, 5);
+
+  // Opening label
+  fill("#FFE18A");
+  noStroke();
+  textSize(9);
+  textStyle(NORMAL);
+  text("TAKE COIN", 1380, 588);
+}
+
+/**
+ * Draws the coin in the dispenser.
+ */
+function drawCoin() {
+
+  if (!coinInserted) {
+
+    fill("#D99B28");
+    stroke("#FFE18A");
+    strokeWeight(3);
+
+    circle(
+      coinX,
+      coinY,
+      32
+    );
+
+    // Coin detail
+    noFill();
+    stroke("#FFF0B0");
+    strokeWeight(2);
+
+    circle(
+      coinX,
+      coinY,
+      21
+    );
+
+    fill("#FFF0B0");
+    noStroke();
+
+    textAlign(CENTER, CENTER);
+    textSize(12);
+    textStyle(BOLD);
+
+    text(
+      "$",
+      coinX,
+      coinY
+    );
+
+    textStyle(NORMAL);
+  }
 }
