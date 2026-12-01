@@ -61,14 +61,14 @@ let skinPatternNames = [
   "Skin pattern name 2"
 ];
 
-let machineX = 80;
-let machineY = 130;
+let machineX = 100;
+let machineY = 140;
 
-let slotWidth = 150;
-let slotHeight = 230;
-let slotSpacing = 25;
+let slotWidth = 165;
+let slotHeight = 250;
+let slotSpacing = 15;
 
-let leverX = 1200;
+let leverX = 1240;
 let leverY = 250;
 
 // Lever interaction
@@ -236,8 +236,8 @@ function drawMachine() {
   noStroke();
   fill("#17101F");
 
-  rect(100, 625, 150, 45, 8);
-  rect(1010, 625, 150, 45, 8);
+  rect(100, 640, 150, 45, 8);
+  rect(1010, 640, 150, 45, 8);
 
   // Cabinet shadow
   fill("#120D19");
@@ -245,8 +245,8 @@ function drawMachine() {
   rect(
     40,
     40,
-    1200,
-    610,
+    1300,
+    630,
     35
   );
 
@@ -258,8 +258,8 @@ function drawMachine() {
   rect(
     25,
     25,
-    1200,
-    620,
+    1300,
+    640,
     35
   );
 
@@ -271,39 +271,10 @@ function drawMachine() {
   rect(
     45,
     45,
-    1160,
-    580,
+    1260,
+    600,
     25
   );
-
-  // Raised left side of the cabinet
-  fill("#76246F");
-  stroke("#F5C85B");
-  strokeWeight(4);
-
-  rect(
-    48,
-    155,
-    32,
-    280,
-    10
-  );
-
-  // Raised right side of the cabinet
-  rect(
-    1135,
-    155,
-    55,
-    280,
-    10
-  );
-
-  // Decorative side panel details
-  stroke("#F8D477");
-  strokeWeight(3);
-
-  line(58, 180, 58, 405);
-  line(1178, 180, 1178, 405);
 
   // Top marquee outer frame
   fill("#8B276F");
@@ -312,8 +283,8 @@ function drawMachine() {
 
   rect(
     65,
-    55,
-    1130,
+    65,
+    1230,
     95,
     22
   );
@@ -325,8 +296,8 @@ function drawMachine() {
 
   rect(
     78,
-    65,
-    1105,
+    75,
+    1200,
     75,
     16
   );
@@ -341,48 +312,11 @@ function drawMachine() {
 
   text(
     "CREATURE GENERATOR",
-    600,
-    103
+    660,
+    115
   );
 
   textStyle(NORMAL);
-
-  // Decorative flowers
-  drawHibiscus(100, 103, 35);
-  drawHibiscus(1100, 103, 35);
-
-  // Marquee lights
-  for (let i = 0; i < 16; i++) {
-
-    let lightX = 100 + i * 67;
-
-    fill("#FFD66B");
-    stroke("#F5A6C7");
-    strokeWeight(2);
-
-    circle(
-      lightX,
-      52,
-      12
-    );
-
-    circle(
-      lightX,
-      153,
-      12
-    );
-  }
-
-  // Decorative lights on the sides
-  for (let i = 0; i < 5; i++) {
-
-    fill("#FFD66B");
-    stroke("#F5A6C7");
-    strokeWeight(2);
-
-    circle(64, 195 + i * 48, 10);
-    circle(1163, 195 + i * 48, 10);
-  }
 
   // Lower control panel outer frame
   fill("#76246F");
@@ -392,7 +326,7 @@ function drawMachine() {
   rect(
     65,
     440,
-    1070,
+    1230,
     145,
     20
   );
@@ -405,7 +339,7 @@ function drawMachine() {
   rect(
     80,
     455,
-    1040,
+    1200,
     115,
     14
   );
@@ -420,20 +354,20 @@ function drawMachine() {
 
   text(
     "GOOD LUCK!",
-    600,
+    660,
     480
   );
 
   textStyle(NORMAL);
 
   // Decorative speaker grilles
-  drawSpeakerGrille(150, 520);
-  drawSpeakerGrille(950, 520);
+  drawSpeakerGrille(110, 520);
+  drawSpeakerGrille(1100, 520);
 
   // Three illuminated buttons
   for (let i = 0; i < 3; i++) {
 
-    let buttonX = 525 + i * 75;
+    let buttonX = 585 + i * 75;
 
     // Button outer frame
     fill("#F5C85B");
@@ -472,7 +406,7 @@ function drawMachine() {
   strokeWeight(3);
 
   rect(
-    1025,
+    1190,
     495,
     75,
     65,
@@ -485,7 +419,7 @@ function drawMachine() {
   strokeWeight(3);
 
   rect(
-    1035,
+    1200,
     510,
     55,
     14,
@@ -500,7 +434,7 @@ function drawMachine() {
 
   text(
     "COIN",
-    1062,
+    1225,
     540
   );
 
@@ -511,23 +445,11 @@ function drawMachine() {
 
   rect(
     65,
-    595,
-    1070,
+    600,
+    1220,
     25,
     8
   );
-
-  drawHibiscus(90, 607, 18);
-  drawHibiscus(1110, 607, 18);
-
-  // Decorative cabinet bolts
-  fill("#FFE18A");
-  noStroke();
-
-  circle(58, 65, 9);
-  circle(1192, 65, 9);
-  circle(58, 605, 9);
-  circle(1192, 605, 9);
 }
 
 /**
@@ -561,41 +483,6 @@ function drawSpeakerGrille(x, y) {
       y + 17
     );
   }
-}
-
-/**
- * Draws a decorative hibiscus flower.
- */
-function drawHibiscus(x, y, size) {
-
-  push();
-
-  translate(x, y);
-
-  noStroke();
-
-  fill("#F04F75");
-
-  for (let i = 0; i < 5; i++) {
-
-    let angle = TWO_PI / 5 * i;
-
-    let petalX = cos(angle) * size * 0.35;
-    let petalY = sin(angle) * size * 0.35;
-
-    ellipse(
-      petalX,
-      petalY,
-      size * 0.55,
-      size * 0.8
-    );
-  }
-
-  // Flower center
-  fill("#FFD66B");
-  circle(0, 0, size * 0.3);
-
-  pop();
 }
 
 /**
@@ -694,7 +581,6 @@ function drawSlots() {
   }
 }
 
-
 /**
  * Draws the lever assembly on the side of the machine.
  */
@@ -706,21 +592,21 @@ function drawLever() {
   strokeWeight(5);
 
   rect(
-    1155,
+    1200,
     185,
     80,
     245,
-    15
+    5
   );
 
   // Decorative mounting bolts
   fill("#FFE18A");
   noStroke();
 
-  circle(1168, 198, 9);
-  circle(1222, 198, 9);
-  circle(1168, 417, 9);
-  circle(1222, 417, 9);
+  circle(1210, 198, 9);
+  circle(1270, 198, 9);
+  circle(1268, 417, 9);
+  circle(1210, 417, 9);
 
   // Fixed metal base
   fill("#777783");
@@ -728,7 +614,7 @@ function drawLever() {
   strokeWeight(4);
 
   rect(
-    leverX - 32,
+    1208,
     350,
     64,
     45,
@@ -740,7 +626,7 @@ function drawLever() {
   fill("#D8D8E0");
 
   rect(
-    leverX - 23,
+    1217,
     355,
     46,
     8,
@@ -749,10 +635,10 @@ function drawLever() {
 
   // Metal lever stick
   stroke("#D8D8D8");
-  strokeWeight(16);
+  strokeWeight(12);
 
   line(
-    leverX,
+    1240,
     370,
     leverX,
     leverY
@@ -760,24 +646,24 @@ function drawLever() {
 
   // Metal lever highlight
   stroke("#FFFFFF");
-  strokeWeight(4);
+  strokeWeight(3);
 
   line(
-    leverX - 4,
+    1236,
     370,
-    leverX - 4,
+    1236,
     leverY
   );
 
   // Red lever handle
   fill("#C91E48");
   stroke("#72152D");
-  strokeWeight(5);
+  strokeWeight(4);
 
   circle(
     leverX,
     leverY,
-    70
+    55
   );
 
   // Handle inner highlight
@@ -785,17 +671,17 @@ function drawLever() {
   fill("#F04F75");
 
   circle(
-    leverX - 8,
-    leverY - 8,
-    49
+    1234,
+    leverY - 6,
+    38
   );
 
   fill("#FF9CB5");
 
   circle(
-    leverX - 15,
-    leverY - 15,
-    18
+    1229,
+    leverY - 11,
+    14
   );
 
   // Instructions
@@ -808,12 +694,13 @@ function drawLever() {
 
   text(
     "PULL",
-    leverX,
+    1240,
     420
   );
 
   textStyle(NORMAL);
 }
+
 
 /**
  * Moves the lever back to its original position.
