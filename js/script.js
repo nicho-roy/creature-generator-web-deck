@@ -23,18 +23,23 @@ let skinPatternImages = [];
 let dietNames = [
   "Diet name 1",
   "Diet name 2",
+  "Diet name 3",
+  "Diet name 4",
 ];
 
 // Lifestyle: lifestyle1.png, lifestyle2.png, etc.
 let lifestyleNames = [
   "Lifestyle name 1",
-  "Lifestyle name 2"
+  "Lifestyle name 2",
+  "Lifestyle name 3",
+  "Lifestyle name 4",
 ];
 
 // Physical trait: physical-trait1.png, physical-trait2.png, etc.
 let physicalTraitNames = [
   "Physical trait name 1",
   "Physical trait name 2",
+  "Physical trait name 3",
 ];
 
 // Habitat: habitat1.png, habitat2.png, etc.
