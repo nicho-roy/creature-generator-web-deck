@@ -109,7 +109,7 @@ async function preload() {
   // Load diet images
   for (let i = 1; i <= dietNames.length; i++) {
     let loadedImage = await loadImage(
-      "../assets/images/diet/diet" + i + ".png"
+      "./assets/images/diet/diet" + i + ".png"
     );
 
     dietImages.push({
@@ -120,7 +120,7 @@ async function preload() {
   // Load lifestyle images
   for (let i = 1; i <= lifestyleNames.length; i++) {
     let loadedImage = await loadImage(
-      "../assets/images/lifestyle/lifestyle" + i + ".png"
+      "./assets/images/lifestyle/lifestyle" + i + ".png"
     );
 
     lifestyleImages.push({
@@ -131,7 +131,7 @@ async function preload() {
   // Load physical trait images
   for (let i = 1; i <= physicalTraitNames.length; i++) {
     let loadedImage = await loadImage(
-      "../assets/images/physical-trait/physical-trait" + i + ".png"
+      "./assets/images/physical-trait/physical-trait" + i + ".png"
     );
 
     physicalTraitImages.push({
@@ -142,7 +142,7 @@ async function preload() {
   // Load habitat images
   for (let i = 1; i <= habitatNames.length; i++) {
     let loadedImage = await loadImage(
-      "../assets/images/habitat/habitat" + i + ".png"
+      "./assets/images/habitat/habitat" + i + ".png"
     );
 
     habitatImages.push({
@@ -153,7 +153,7 @@ async function preload() {
   // Load skin type images
   for (let i = 1; i <= skinTypeNames.length; i++) {
     let loadedImage = await loadImage(
-      "../assets/images/skin-type/skin-type" + i + ".png"
+      "./assets/images/skin-type/skin-type" + i + ".png"
     );
 
     skinTypeImages.push({
@@ -164,7 +164,7 @@ async function preload() {
   // Load skin pattern images
   for (let i = 1; i <= skinPatternNames.length; i++) {
     let loadedImage = await loadImage(
-      "../assets/images/skin-pattern/skin-pattern" + i + ".png"
+      "./assets/images/skin-pattern/skin-pattern" + i + ".png"
     );
 
     skinPatternImages.push({
