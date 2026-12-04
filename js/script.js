@@ -65,8 +65,7 @@ let skinPatternNames = [
   "Skin pattern name 1",
   "Skin pattern name 2",
   "Skin pattern name 3",
-  "Skin pattern name 4",
-  "Skin pattern name 5"
+  "Skin pattern name 4"
 ];
 
 let machineX = 100;
